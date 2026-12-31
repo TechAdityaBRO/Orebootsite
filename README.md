@@ -1,6 +1,6 @@
 # Oreboot website
 
-A lightweight, responsive, static project website for [Oreboot](https://github.com/TechAdityaBRO/Oreboot).
+A lightweight, responsive, static project website for [Oreboot](https://github.com/TechAdityaBRO/oreboot).
 
 ## Local preview
 
@@ -14,11 +14,11 @@ Then visit http://localhost:8000.
 
 ## Deployment
 
-The site is designed for GitHub Pages and requires no backend, build step, package manager, or secrets. The repository's `CNAME` file is retained.
+The site is static and designed for GitHub Pages. It requires no backend, build step, package manager, or secrets. The repository's `CNAME` file is retained.
 
 ## Content policy
 
-The page distinguishes early implementation, work in progress, and planned capabilities. It does not claim that Oreboot is a production-ready OS, hardened system, or currently supports hardware/filesystems that have not been validated. The releases link points to the Oreboot GitHub Releases page; this site does not fabricate downloads.
+The site distinguishes implemented foundations, unintegrated upstream source imports, work in progress, and planned capabilities. It does not describe Oreboot as a production-ready OS, claim that the LiberNT bootloader is integrated, or imply that a bootable desktop image is currently available. Release links point to the Oreboot GitHub Releases page; the site does not fabricate downloads.
 
 ## Files
 
