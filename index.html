@@ -18,7 +18,7 @@
     <a class="brand" href="#top" aria-label="Oreboot home"><span class="brand-mark">O<span>.</span></span><span>OREBOOT</span></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#project">Project</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#security">Security</a>
+      <a href="#project">Project</a><a href="#architecture">Architecture</a><a href="#migration">Migration</a><a href="#roadmap">Roadmap</a><a href="#security">Security</a>
       <a class="nav-cta" href="https://github.com/TechAdityaBRO/Oreboot" target="_blank" rel="noreferrer">Source code <span>↗</span></a>
     </nav>
   </header>
@@ -45,7 +45,7 @@
 
     <section class="intro section shell" id="project">
       <div class="section-index">01 / THE PROJECT</div>
-      <div class="intro-grid"><h2>Not a theme.<br><span>A whole system.</span></h2><div><p class="large-copy">Oreboot is an experimental x86_64 OS focused on learning and building the layers that make a computer feel like a computer.</p><p class="muted">The goal is a real bootable system with a native desktop — not a web page pretending to be an operating system. It is early-stage work, and the project is transparent about what exists today and what still needs engineering.</p></div></div>
+      <div class="intro-grid"><h2>Not a theme.<br><span>A whole system.</span></h2><div><p class="large-copy">Oreboot is an experimental x86_64 OS focused on learning and building the layers that make a computer feel like a computer.</p><p class="muted">The goal is a real bootable system with a native desktop — not a web page pretending to be an operating system. It is early-stage work: Oreboot has an existing Rust UEFI bring-up path and has started a separately tracked, unintegrated LiberNT source migration.</p></div></div>
       <div class="stats-row"><div><strong> x86_64</strong><span>INITIAL ARCHITECTURE</span></div><div><strong>UEFI</strong><span>BOOT PATH</span></div><div><strong>0 → 1</strong><span>BUILT IN PUBLIC</span></div><div><strong>WIP</strong><span>PROJECT STATUS</span></div></div>
     </section>
 
@@ -59,11 +59,18 @@
         <div class="stack-row"><span class="stack-no">02</span><div><b>Hardware abstraction</b><small>CPU · memory map · device interfaces</small></div><span class="stack-status progress">FOUNDATIONS</span></div>
         <div class="stack-row stack-bottom"><span class="stack-no">01</span><div><b>UEFI boot path</b><small>Firmware handoff · boot information</small></div><span class="stack-status progress">EARLY WORKING PATH</span></div>
       </div>
-      <p class="diagram-note"><span>↳</span> A roadmap view, not a claim that every layer is already implemented.</p>
+      <p class="diagram-note"><span>↳</span> A roadmap view, not a claim that every layer is already implemented. The LiberNT UEFI source snapshot is not yet connected to this boot path.</p>
+    </section>
+
+
+    <section class="migration section shell" id="migration">
+      <div class="section-index">03 / UPSTREAM MIGRATION</div>
+      <div class="section-heading"><h2>One component<br>at a time.</h2><p class="muted">Oreboot is evaluating LiberNT as its NT-architecture foundation. Imports are tracked separately from working, integrated system components.</p></div>
+      <div class="security-panel migration-panel"><div><p class="eyebrow">STAGE 01 · SOURCE IMPORT</p><h2>UEFI<br><em>bootloader.</em></h2></div><div class="security-copy"><p>Ten UEFI source files from LiberNT have been imported into the Oreboot repository with their original copyright and SPDX notices preserved.</p><ul><li><span>01</span> Pinned upstream snapshot under <code>upstream/libernt/</code></li><li><span>02</span> Per-file licence identifiers retained</li><li><span>03</span> Build integration and dependency migration not yet complete</li><li><span>04</span> No bootable-image claim until build and VM tests pass</li></ul><p class="security-note">Track the source and review in <a href="https://github.com/TechAdityaBRO/oreboot/pull/39" target="_blank" rel="noreferrer">PR #39 ↗</a>. This is an import milestone, not a working replacement bootloader.</p></div></div>
     </section>
 
     <section class="roadmap section shell" id="roadmap">
-      <div class="section-index">03 / THE ROAD AHEAD</div>
+      <div class="section-index">04 / THE ROAD AHEAD</div>
       <div class="section-heading"><h2>Progress over promises.</h2><p class="muted">A practical sequence toward a usable operating system. Check the repository for the latest implementation details.</p></div>
       <div class="roadmap-grid">
         <article class="road-card"><span class="road-number">01</span><span class="road-state">FOUNDATION</span><h3>Boot &amp; kernel bring-up</h3><p>Make the UEFI handoff, boot data validation, and early kernel initialization dependable.</p><span class="road-foot">CURRENT FOCUS</span></article>
@@ -74,12 +81,12 @@
     </section>
 
     <section class="security section shell" id="security">
-      <div class="section-index">04 / SECURITY &amp; TRUST</div>
+      <div class="section-index">05 / SECURITY &amp; TRUST</div>
       <div class="security-panel"><div><p class="eyebrow">SECURITY IS A FOUNDATION</p><h2>Trust is<br><em>engineered.</em></h2></div><div class="security-copy"><p>Security work must be implemented, reviewed, and tested at the same level as the rest of the kernel. Oreboot is not currently a hardened or security-certified operating system.</p><ul><li><span>01</span> Memory isolation and safe mappings</li><li><span>02</span> Verified boot design and key management</li><li><span>03</span> Least-privilege drivers and services</li><li><span>04</span> Reproducible builds and vulnerability reporting</li></ul><p class="security-note">These are engineering goals, not claims of features already shipped.</p></div></div>
     </section>
 
     <section class="download section shell" id="downloads">
-      <div class="section-index">05 / GET INVOLVED</div>
+      <div class="section-index">06 / GET INVOLVED</div>
       <div class="download-inner"><div><p class="eyebrow">OPEN DEVELOPMENT</p><h2>Follow the build.<br><span>Help shape what’s next.</span></h2><p class="muted">Oreboot is under active development. Visit the source repository for code, issues, build instructions, and any published releases.</p></div><div class="download-actions"><a class="button button-primary" href="https://github.com/TechAdityaBRO/Oreboot/releases" target="_blank" rel="noreferrer">View releases <span>↗</span></a><a class="button button-outline" href="https://github.com/TechAdityaBRO/Oreboot/issues" target="_blank" rel="noreferrer">Issues &amp; discussions <span>↗</span></a><a class="text-link" href="https://github.com/TechAdityaBRO/Oreboot" target="_blank" rel="noreferrer">Browse source code ↗</a></div></div>
       <div class="release-note"><span class="release-indicator"></span><p><b>No download is hosted on this page.</b> Use the GitHub Releases page for official project artifacts. Verify checksums and read release notes before testing any image.</p></div>
     </section>
